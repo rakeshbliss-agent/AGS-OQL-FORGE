@@ -1,0 +1,73 @@
+division,it_or_business,value_chain,persona_type,role_id,role_name
+Business,Business,Clinical,Clinical Affairs,CLIN_AFFAIRS_MGR,Clinical Affairs Manager
+Business,Business,Clinical,Clinical Data Management,CLIN_DATA_DIR,Clinical Data Manager
+Business,Business,Clinical,Clinical Operations,CLIN_OPS_DIR,Clinical Operations Director
+Business,Business,Clinical,Medical Affairs,MED_DIR,Medical Director
+Business,Business,Clinical,Patient Operations,PATIENT_OPS_MGR,Patient Operations Manager
+Business,Business,Commercial,Commercial Operations,COM_OPS_MGR,Commercial Operations Manager
+Business,Business,Commercial,Market Access,MKT_ACCESS_MGR,Market Access Manager
+Business,Business,Commercial,Medical Affairs & Field Medical,FIELD_MED,Field Medical Specialist
+Business,Business,Commercial,Medical Affairs & Field Medical,MSL_DIR,MSL Director
+Business,Business,Commercial,Pricing,Pricing_MGR,Pricing Manager
+Business,Business,Commercial,Sales & Marketing,MARKETING_MGR,Marketing Manager
+Business,Business,Commercial,Sales & Marketing,SALES_DIR,Sales Director
+Business,Business,Manufacturing,Logistics,LOGISTICS_MGR,Logistics Manager
+Business,Business,Manufacturing,Manufacturing Operations,MFG_OPS_DIR,Manufacturing Operations Director
+Business,Business,Manufacturing,Manufacturing Quality,MFG_QUAL_MGR,Manufacturing Quality Manager
+Business,Business,Manufacturing,Plant Management,PLANT_MGR,Plant Manager
+Business,Business,Manufacturing,Process Engineering,PROC_ENG_MGR,Process Engineering Manager
+Business,Business,Manufacturing,Quality Assurance,QUAL_ASSURANCE_MGR,Quality Assurance Manager
+Business,Business,Manufacturing,Supply Chain,SUPPLY_CHAIN_MGR,Supply Chain Manager
+Business,Business,Research,Biomarker Research,BIOMARKER_MGR,Biomarker Research Manager
+Business,Business,Research,Clinical Development,CLIN_DEV_DIR,Clinical Development Director
+Business,Business,Research,Drug Discovery,DISC_DIR,Drug Discovery Director
+Business,Business,Research,Regulatory Affairs,REG_AFFAIRS_MGR,Regulatory Affairs Manager
+Business,Business,Research,Research Operations,RD_DIR,Research Director
+Business,Business,Supply,Distribution,DIST_MGR,Distribution Manager
+Business,Business,Supply,Procurement,PROCUREMENT_MGR,Procurement Manager
+Business,Business,Supply,Supply Operations,SUPPLY_OPS_MGR,Supply Operations Manager
+Business,Business,Supply,Vendor Management,VENDOR_MGR,Vendor Manager
+IT,IT,Clinical,Clinical Data Management,CLIN_DATA_MGR,Clinical Data Manager
+IT,IT,Clinical,Clinical IT,CLIN_IT_MGR,Clinical IT Manager
+IT,IT,Clinical,Clinical Trial Management,CTM_MGR,Clinical Trial Management Manager
+IT,IT,Clinical,Regulatory Technology,REG_TECH_MGR,Regulatory Technology Manager
+IT,IT,Clinical,eClinical Solutions,ECLIN_MGR,eClinical Solutions Manager
+IT,IT,Commercial,CRM Systems,CRM_MGR,CRM Systems Manager
+IT,IT,Commercial,Commercial IT,COM_IT_MGR,Commercial IT Manager
+IT,IT,Commercial,Customer Operations,CUS_OPS_MGR,Customer Operations Manager
+IT,IT,Commercial,Marketing Technology,MKT_TECH_MGR,Marketing Technology Manager
+IT,IT,Commercial,Sales IT,SALES_IT_MGR,Sales IT Manager
+IT,IT,Manufacturing,Manufacturing IT,MFG_IT_MGR,Manufacturing IT Manager
+IT,IT,Manufacturing,Manufacturing Systems,MFG_SYS_MGR,Manufacturing Systems Manager
+IT,IT,Manufacturing,Plant Automation,PLANT_AUTO_MGR,Plant Automation Manager
+IT,IT,Manufacturing,Process Control,PROC_CTRL_MGR,Process Control Manager
+IT,IT,Manufacturing,Quality Systems,QUAL_SYS_MGR,Quality Systems Manager
+IT,IT,Research,Data Science,DS_MGR,Data Science Manager
+IT,IT,Research,Laboratory Information Systems,LAB_INFO_SYS_MGR,Laboratory Information Systems Manager
+IT,IT,Research,Research IT,RD_IT_MGR,Research IT Manager
+IT,IT,Research,Scientific Computing,SCI_COMP_MGR,Scientific Computing Manager
+IT,IT,Supply,Distribution Systems,DIST_SYS_MGR,Distribution Systems Manager
+IT,IT,Supply,Procurement Systems,PROC_SYS_MGR,Procurement Systems Manager
+IT,IT,Supply,Supply Chain IT,SUPPLY_IT_MGR,Supply Chain IT Manager
+IT,IT,Supply,Vendor Systems,VENDOR_SYS_MGR,Vendor Systems Manager
+IT,IT,Enterprise,Enterprise Architecture,ENT_ARCH_MGR,Enterprise Architecture Manager
+IT,IT,Enterprise,Data & Analytics,DATA_ANALYTICS_MGR,Data & Analytics Manager
+IT,IT,Enterprise,Security & Compliance,SEC_COMP_MGR,Security & Compliance Manager
+IT,IT,Enterprise,Platform & Infrastructure,PLAT_INFRA_MGR,Platform & Infrastructure Manager
+IT,IT,Enterprise,Digital Transformation,DIG_TRANS_MGR,Digital Transformation Manager
+IT,IT,Enterprise,Operations & Monitoring,OPS_MONITOR_MGR,Operations & Monitoring Manager
+IT,IT,Enterprise,Governance & Risk,GOV_RISK_MGR,Governance & Risk Manager
+IT,IT,Clinical,Clinical Data Architecture,CLIN_DATA_ARCH_MGR,Clinical Data Architecture Manager
+IT,IT,Clinical,Clinical Security,CLIN_SEC_MGR,Clinical Security Manager
+IT,IT,Clinical,Clinical Analytics,CLIN_ANALYTICS_MGR,Clinical Analytics Manager
+IT,IT,Commercial,Commercial Data Architecture,COM_DATA_ARCH_MGR,Commercial Data Architecture Manager
+IT,IT,Commercial,Commercial Security,COM_SEC_MGR,Commercial Security Manager
+IT,IT,Commercial,Commercial Analytics,COM_ANALYTICS_MGR,Commercial Analytics Manager
+IT,IT,Manufacturing,Manufacturing Data Architecture,MFG_DATA_ARCH_MGR,Manufacturing Data Architecture Manager
+IT,IT,Manufacturing,Manufacturing Security,MFG_SEC_MGR,Manufacturing Security Manager
+IT,IT,Manufacturing,Manufacturing Analytics,MFG_ANALYTICS_MGR,Manufacturing Analytics Manager
+IT,IT,Research,Research Data Architecture,RD_DATA_ARCH_MGR,Research Data Architecture Manager
+IT,IT,Research,Research Security,RD_SEC_MGR,Research Security Manager
+IT,IT,Research,Research Analytics,RD_ANALYTICS_MGR,Research Analytics Manager
+IT,IT,Supply,Supply Data Architecture,SUPPLY_DATA_ARCH_MGR,Supply Data Architecture Manager
+IT,IT,Supply,Supply Security,SUPPLY_SEC_MGR,Supply Security Manager

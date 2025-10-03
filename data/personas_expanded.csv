@@ -1,0 +1,212 @@
+division,it_or_business,value_chain,persona_type,role_id,role_name
+Business,Business,Research,Research Operations,RD_DIR,Research Director
+Business,Business,Research,Clinical Development,CLIN_DEV_DIR,Clinical Development Director
+Business,Business,Research,Regulatory Affairs,REG_AFFAIRS_MGR,Regulatory Affairs Manager
+Business,Business,Research,Drug Discovery,DISC_DIR,Drug Discovery Director
+Business,Business,Research,Biomarker Research,BIOMARKER_MGR,Biomarker Research Manager
+Business,Business,Clinical,Clinical Operations,CLIN_OPS_DIR,Clinical Operations Director
+Business,Business,Clinical,Clinical Affairs,CLIN_AFFAIRS_MGR,Clinical Affairs Manager
+Business,Business,Clinical,Medical Affairs,MED_DIR,Medical Director
+Business,Business,Clinical,Patient Operations,PATIENT_OPS_MGR,Patient Operations Manager
+Business,Business,Clinical,Clinical Data Management,CLIN_DATA_DIR,Clinical Data Manager
+Business,Business,Commercial,Medical Affairs & Field Medical,MSL_DIR,MSL Director
+Business,Business,Commercial,Medical Affairs & Field Medical,FIELD_MED,Field Medical Specialist
+Business,Business,Commercial,Sales & Marketing,SALES_DIR,Sales Director
+Business,Business,Commercial,Sales & Marketing,MARKETING_MGR,Marketing Manager
+Business,Business,Commercial,Commercial Operations,COM_OPS_MGR,Commercial Operations Manager
+Business,Business,Commercial,Market Access,MKT_ACCESS_MGR,Market Access Manager
+Business,Business,Commercial,Pricing,Pricing_MGR,Pricing Manager
+Business,Business,Manufacturing,Manufacturing Operations,MFG_OPS_DIR,Manufacturing Operations Director
+Business,Business,Manufacturing,Manufacturing Quality,MFG_QUAL_MGR,Manufacturing Quality Manager
+Business,Business,Manufacturing,Quality Assurance,QUAL_ASSURANCE_MGR,Quality Assurance Manager
+Business,Business,Manufacturing,Supply Chain,SUPPLY_CHAIN_MGR,Supply Chain Manager
+Business,Business,Manufacturing,Logistics,LOGISTICS_MGR,Logistics Manager
+Business,Business,Manufacturing,Plant Management,PLANT_MGR,Plant Manager
+Business,Business,Manufacturing,Process Engineering,PROC_ENG_MGR,Process Engineering Manager
+Business,Business,Supply,Supply Operations,SUPPLY_OPS_MGR,Supply Operations Manager
+Business,Business,Supply,Procurement,PROCUREMENT_MGR,Procurement Manager
+Business,Business,Supply,Vendor Management,VENDOR_MGR,Vendor Manager
+Business,Business,Supply,Distribution,DIST_MGR,Distribution Manager
+IT,IT,Research,Research IT,RD_IT_MGR,Research IT Manager
+IT,IT,Research,Laboratory Information Systems,LAB_INFO_SYS_MGR,Laboratory Information Systems Manager
+IT,IT,Research,Data Science,DS_MGR,Data Science Manager
+IT,IT,Research,Scientific Computing,SCI_COMP_MGR,Scientific Computing Manager
+IT,IT,Clinical,Clinical IT,CLIN_IT_MGR,Clinical IT Manager
+IT,IT,Clinical,Clinical Data Management,CLIN_DATA_MGR,Clinical Data Manager
+IT,IT,Clinical,Clinical Trial Management,CTM_MGR,Clinical Trial Management Manager
+IT,IT,Clinical,eClinical Solutions,ECLIN_MGR,eClinical Solutions Manager
+IT,IT,Clinical,Regulatory Technology,REG_TECH_MGR,Regulatory Technology Manager
+IT,IT,Commercial,Commercial IT,COM_IT_MGR,Commercial IT Manager
+IT,IT,Commercial,Sales IT,SALES_IT_MGR,Sales IT Manager
+IT,IT,Commercial,Marketing Technology,MKT_TECH_MGR,Marketing Technology Manager
+IT,IT,Commercial,CRM Systems,CRM_MGR,CRM Systems Manager
+IT,IT,Commercial,Customer Operations,CUS_OPS_MGR,Customer Operations Manager
+IT,IT,Manufacturing,Manufacturing IT,MFG_IT_MGR,Manufacturing IT Manager
+IT,IT,Manufacturing,Manufacturing Systems,MFG_SYS_MGR,Manufacturing Systems Manager
+IT,IT,Manufacturing,Plant Automation,PLANT_AUTO_MGR,Plant Automation Manager
+IT,IT,Manufacturing,Process Control,PROC_CTRL_MGR,Process Control Manager
+IT,IT,Manufacturing,Quality Systems,QUAL_SYS_MGR,Quality Systems Manager
+IT,IT,Supply,Supply Chain IT,SUPPLY_IT_MGR,Supply Chain IT Manager
+IT,IT,Supply,Procurement Systems,PROC_SYS_MGR,Procurement Systems Manager
+IT,IT,Supply,Vendor Systems,VENDOR_SYS_MGR,Vendor Systems Manager
+IT,IT,Supply,Distribution Systems,DIST_SYS_MGR,Distribution Systems Manager
+IT,IT,Enterprise,Enterprise Architecture,EA_MGR,Enterprise Architecture Manager
+IT,IT,Enterprise,Data Architecture,DA_MGR,Data Architecture Manager
+IT,IT,Enterprise,Cyber Security,CSEC_MGR,Cyber Security Manager
+IT,IT,Enterprise,Infrastructure,INFRA_MGR,Infrastructure Manager
+IT,IT,Enterprise,Integration,INTEGRATION_MGR,Integration Manager
+IT,IT,Enterprise,Cloud Operations,CLOUD_OPS_MGR,Cloud Operations Manager
+IT,IT,Enterprise,Platform Engineering,PLATFORM_MGR,Platform Engineering Manager
+IT,IT,Enterprise,API Management,API_MGR,API Management Manager
+IT,IT,Enterprise,Master Data Management,MDM_MGR,Master Data Management Manager
+IT,IT,Enterprise,Data Governance,DG_MGR,Data Governance Manager
+IT,IT,Enterprise,Analytics Engineering,AENG_MGR,Analytics Engineering Manager
+IT,IT,Enterprise,BI & Reporting,BI_MGR,BI & Reporting Manager
+IT,IT,Enterprise,Advanced Analytics,ADV_ANAL_MGR,Advanced Analytics Manager
+IT,IT,Enterprise,AI/ML Engineering,ML_ENG_MGR,AI/ML Engineering Manager
+IT,IT,Enterprise,Machine Learning Operations,MLOPS_MGR,Machine Learning Operations Manager
+IT,IT,Enterprise,Data Science Platform,DSP_MGR,Data Science Platform Manager
+IT,IT,Enterprise,Data Privacy,PRIVACY_MGR,Data Privacy Manager
+IT,IT,Enterprise,Compliance Technology,COMP_TECH_MGR,Compliance Technology Manager
+IT,IT,Enterprise,Software Engineering,SW_ENG_MGR,Software Engineering Manager
+IT,IT,Enterprise,DevOps,DEVOPS_MGR,DevOps Manager
+IT,IT,Enterprise,Product Engineering,PROD_ENG_MGR,Product Engineering Manager
+IT,IT,Enterprise,Digital Transformation,DX_MGR,Digital Transformation Manager
+IT,IT,Enterprise,Innovation Technology,INNOV_TECH_MGR,Innovation Technology Manager
+IT,IT,Enterprise,IT Operations,IT_OPS_MGR,IT Operations Manager
+IT,IT,Enterprise,Service Management,SERV_MGR,Service Management Manager
+IT,IT,Enterprise,Application Management,APP_MGR,Application Management Manager
+IT,IT,Enterprise,Database Administration,DB_ADMIN_MGR,Database Administration Manager
+IT,IT,Enterprise,Monitoring & Observability,MON_OBS_MGR,Monitoring & Observability Manager
+IT,IT,Enterprise,IT Service Desk,IT_DESK_MGR,IT Service Desk Manager
+IT,IT,Enterprise,Change Management,CHG_MGR,Change Management Manager
+IT,IT,Enterprise,Release Management,REL_MGR,Release Management Manager
+IT,IT,Enterprise,Configuration Management,CFG_MGR,Configuration Management Manager
+IT,IT,Enterprise,Vendor Management IT,VENDOR_IT_MGR,Vendor Management IT Manager
+IT,IT,Enterprise,Asset Management,ASSET_MGR,Asset Management Manager
+IT,IT,Enterprise,Capacity Planning,CAP_PLAN_MGR,Capacity Planning Manager
+IT,IT,Enterprise,Business Continuity,BC_MGR,Business Continuity Manager
+IT,IT,Enterprise,Disaster Recovery,DR_MGR,Disaster Recovery Manager
+IT,IT,Enterprise,Network Engineering,NET_ENG_MGR,Network Engineering Manager
+IT,IT,Enterprise,Storage Management,SERVER_STORAGE_MGR,Storage Management Manager
+IT,IT,Enterprise,Identity & Access Management,IAM_MGR,Identity & Access Management Manager
+IT,IT,Enterprise,Endpoint Management,ENDPOINT_MGR,Endpoint Management Manager
+IT,IT,Enterprise,Mobile Device Management,MDM_MGR,Mobile Device Management Manager
+IT,IT,Enterprise,Collaboration Systems,COLLAB_MGR,Collaboration Systems Manager
+IT,IT,Enterprise,Workflow Automation,WORKFLOW_MGR,Workflow Automation Manager
+IT,IT,Enterprise,Document Management,DOC_MGR,Document Management Manager
+IT,IT,Enterprise,Content Management,CONTENT_MGR,Content Management Manager
+IT,IT,Enterprise,Search & Discovery,SEARCH_MGR,Search & Discovery Manager
+IT,IT,Enterprise,Portal Development,PORTAL_MGR,Portal Development Manager
+IT,IT,Enterprise,Integration Platform,INT_PLAT_MGR,Integration Platform Manager
+IT,IT,Enterprise,Service Bus,SERVICE_BUS_MGR,Service Bus Manager
+IT,IT,Enterprise,Event Streaming,EVENT_STREAM_MGR,Event Streaming Manager
+IT,IT,Enterprise,Message Queuing,MSG_QUEUE_MGR,Message Queuing Manager
+IT,IT,Enterprise,Enterprise Service Bus,ESB_MGR,Enterprise Service Bus Manager
+IT,IT,Enterprise,API Gateway,GATEWAY_MGR,API Gateway Manager
+IT,IT,Enterprise,Microservices Architecture,MICROSERV_MGR,Microservices Architecture Manager
+IT,IT,Enterprise,Container Orchestration,CONT_ORCH_MGR,Container Orchestration Manager
+IT,IT,Enterprise,Security Architecture,SEC_ARCH_MGR,Security Architecture Manager
+IT,IT,Enterprise,Network Security,NET_SEC_MGR,Network Security Manager
+IT,IT,Enterprise,Application Security,APP_SEC_MGR,Application Security Manager
+IT,IT,Enterprise,Database Security,DB_SEC_MGR,Database Security Manager
+IT,IT,Enterprise,Cloud Security,CLOUD_SEC_MGR,Cloud Security Manager
+IT,IT,Enterprise,Incident Response,INCIDENT_MGR,Incident Response Manager
+IT,IT,Enterprise,Threat Intelligence,THREAT_INT_MGR,Threat Intelligence Manager
+IT,IT,Enterprise,Vulnerability Management,VULN_MGR,Vulnerability Management Manager
+IT,IT,Enterprise,Security Operations,SEC_OPS_MGR,Security Operations Manager
+IT,IT,Enterprise,Penetration Testing,PEN_TEST_MGR,Penetration Testing Manager
+IT,IT,Enterprise,Security Awareness,SEC_AWARE_MGR,Security Awareness Manager
+IT,IT,Enterprise,Identity Governance,IDENTITY_GOV_MGR,Identity Governance Manager
+IT,IT,Enterprise,Privileged Access Management,PAM_MGR,Privileged Access Management Manager
+IT,IT,Enterprise,Federation Services,FED_SERV_MGR,Federation Services Manager
+IT,IT,Enterprise,Single Sign-On,SSO_MGR,Single Sign-On Manager
+IT,IT,Enterprise,Multi-Factor Authentication,MFA_MGR,Multi-Factor Authentication Manager
+IT,IT,Enterprise,Zero Trust Security,ZERO_TRUST_MGR,Zero Trust Security Manager
+IT,IT,Enterprise,Security Compliance,SEC_COMP_MGR,Security Compliance Manager
+IT,IT,Enterprise,Privacy Engineering,PRIV_ENG_MGR,Privacy Engineering Manager
+IT,IT,Enterprise,Data Classification,DATA_CLASS_MGR,Data Classification Manager
+IT,IT,Enterprise,Data Retention,DATA_RET_MGR,Data Retention Manager
+IT,IT,Enterprise,Right to be Forgotten,RTBF_MGR,Right to be Forgotten Manager
+IT,IT,Enterprise,Consent Management,CONSENT_MGR,Consent Management Manager
+IT,IT,Enterprise,GDPR Compliance,GDPR_MGR,GDPR Compliance Manager
+IT,IT,Enterprise,CCPA Compliance,CCPA_MGR,CCPA Compliance Manager
+IT,IT,Enterprise,SOC 2 Compliance,SOC2_MGR,SOC 2 Compliance Manager
+IT,IT,Enterprise,ISO 27001 Compliance,ISO_MGR,ISO 27001 Compliance Manager
+IT,IT,Enterprise,HIPAA Compliance,HIPAA_MGR,HIPAA Compliance Manager
+IT,IT,Enterprise,FDA Compliance,FDA_MGR,FDA Compliance Manager
+IT,IT,Enterprise,Audit Management,AUDIT_MGR,Audit Management Manager
+IT,IT,Enterprise,Regulatory Reporting,REG_REP_MGR,Regulatory Reporting Manager
+IT,IT,Enterprise,Filing Systems,FILING_MGR,Filing Systems Manager
+IT,IT,Enterprise,Risk Management,RISK_MGR,Risk Management Manager
+IT,IT,Enterprise,Compliance Monitoring,COMP_MON_MGR,Compliance Monitoring Manager
+IT,IT,Enterprise,Policy Management,POLICY_MGR,Policy Management Manager
+IT,IT,Enterprise,Training Systems,TRAIN_MGR,Training Systems Manager
+IT,IT,Enterprise,Learning Management,LMS_MGR,Learning Management Manager
+IT,IT,Enterprise,Knowledge Management,KNOW_MGR,Knowledge Management Manager
+IT,IT,Enterprise,Expertise Directory,EXPERT_MGR,Expertise Directory Manager
+IT,IT,Enterprise,Intellectual Property,IP_MGR,Intellectual Property Manager
+IT,IT,Enterprise,Patent Management,PATENT_MGR,Patent Management Manager
+IT,IT,Enterprise,Research Documentation,RD_DOC_MGR,Research Documentation Manager
+IT,IT,Enterprise,Clinical Trial Documentation,CLIN_DOC_MGR,Clinical Trial Documentation Manager
+IT,IT,Enterprise,Regulatory Documentation,REG_DOC_MGR,Regulatory Documentation Manager
+IT,IT,Enterprise,Quality Documentation,QUAL_DOC_MGR,Quality Documentation Manager
+IT,IT,Enterprise,Manufacturing Documentation,MFG_DOC_MGR,Manufacturing Documentation Manager
+IT,IT,Enterprise,Standard Operating Procedures,SOP_MGR,Standard Operating Procedures Manager
+IT,IT,Enterprise,Work Instructions,WORK_INST_MGR,Work Instructions Manager
+IT,IT,Enterprise,Training Materials,TRAIN_MAT_MGR,Training Materials Manager
+IT,IT,Enterprise,E-learning Platform,ELEARN_MGR,E-learning Platform Manager
+IT,IT,Enterprise,Assessment Systems,ASSESS_MGR,Assessment Systems Manager
+IT,IT,Enterprise,Certification Tracking,CERT_MGR,Certification Tracking Manager
+IT,IT,Enterprise,Competency Management,COMPET_MGR,Competency Management Manager
+IT,IT,Enterprise,Performance Dashboard,PERF_MGR,Performance Dashboard Manager
+IT,IT,Enterprise,Metrics Reporting,METRICS_MGR,Metrics Reporting Manager
+IT,IT,Enterprise,Data Visualization,VIS_MGR,Data Visualization Manager
+IT,IT,Enterprise,Business Intelligence,BI_ANALYST_MGR,Business Intelligence Analyst Manager
+IT,IT,Enterprise,Dashboard Development,DASH_MGR,Dashboard Development Manager
+IT,IT,Enterprise,Report Automation,AUTO_REP_MGR,Report Automation Manager
+IT,IT,Enterprise,Self-Service Analytics,SELF_SERV_MGR,Self-Service Analytics Manager
+IT,IT,Enterprise,Augmented Analytics,AUG_ANAL_MGR,Augmented Analytics Manager
+IT,IT,Enterprise,Natural Language Query,NLQ_MGR,Natural Language Query Manager
+IT,IT,Enterprise,Cognitive Analytics,COG_ANAL_MGR,Cognitive Analytics Manager
+IT,IT,Enterprise,Conversational Analytics,CONV_ANAL_MGR,Conversational Analytics Manager
+IT,IT,Enterprise,Real-time Analytics,RT_ANAL_MGR,Real-time Analytics Manager
+IT,IT,Enterprise,Stream Analytics,STREAM_ANAL_MGR,Stream Analytics Manager
+IT,IT,Enterprise,Complex Event Processing,CEP_MGR,Complex Event Processing Manager
+IT,IT,Enterprise,Rules Engine,RULES_MGR,Rules Engine Manager
+IT,IT,Enterprise,Decision Management,DEC_MGR,Decision Management Manager
+IT,IT,Enterprise,Business Process Management,BPM_MGR,Business Process Management Manager
+IT,IT,Enterprise,Workflow Engine,WORKFLOW_ENG_MGR,Workflow Engine Manager
+IT,IT,Enterprise,Process Mining,PROC_MIN_MGR,Process Mining Manager
+IT,IT,Enterprise,Process Optimization,PROC_OPT_MGR,Process Optimization Manager
+IT,IT,Enterprise,Process Intelligence,PROC_INT_MGR,Process Intelligence Manager
+IT,IT,Enterprise,Digital Process Automation,DPA_MGR,Digital Process Automation Manager
+IT,IT,Enterprise,Intelligent Automation,IA_MGR,Intelligent Automation Manager
+IT,IT,Enterprise,Robotic Process Automation,RPA_MGR,Robotic Process Automation Manager
+IT,IT,Enterprise,Process Discovery,PROC_DISC_MGR,Process Discovery Manager
+IT,IT,Enterprise,Task Mining,TASK_MIN_MGR,Task Mining Manager
+IT,IT,Enterprise,Cognitive Automation,COG_AUTO_MGR,Cognitive Automation Manager
+IT,IT,Enterprise,Hyperautomation,HYP_AUTO_MGR,Hyperautomation Manager
+IT,IT,Enterprise,Digital Twin,DIGITAL_TWIN_MGR,Digital Twin Manager
+IT,IT,Enterprise,Simulation & Modeling,SIM_MOD_MGR,Simulation & Modeling Manager
+IT,IT,Enterprise,Predictive Maintenance,PRED_MAINT_MGR,Predictive Maintenance Manager
+IT,IT,Enterprise,Condition Monitoring,COND_MON_MGR,Condition Monitoring Manager
+IT,IT,Enterprise,Failure Analysis,FAIL_ANAL_MGR,Failure Analysis Manager
+IT,IT,Enterprise,Reliability Engineering,REL_ENG_MGR,Reliability Engineering Manager
+IT,IT,Enterprise,Asset Lifecycle Management,ALC_MGR,Asset Lifecycle Management Manager
+IT,IT,Enterprise,Maintenance Planning,MAINT_PLAN_MGR,Maintenance Planning Manager
+IT,IT,Enterprise,Spare Parts Management,SP_MGR,Spare Parts Management Manager
+IT,IT,Enterprise,Cost Optimization,COST_OPT_MGR,Cost Optimization Manager
+IT,IT,Enterprise,Energy Management,ENERGY_MGR,Energy Management Manager
+IT,IT,Enterprise,Sustainability Reporting,SUST_MGR,Sustainability Reporting Manager
+IT,IT,Enterprise,Environmental Monitoring,ENV_MON_MGR,Environmental Monitoring Manager
+IT,IT,Enterprise,Carbon Footprint,CARBON_MGR,Carbon Footprint Manager
+IT,IT,Enterprise,Green Technology,GREEN_TECH_MGR,Green Technology Manager
+IT,IT,Enterprise,ESG Reporting,ESG_MGR,ESG Reporting Manager
+IT,IT,Enterprise,Social Responsibility,SOCIAL_MGR,Social Responsibility Manager
+IT,IT,Enterprise,Governance Technology,GOV_TECH_MGR,Governance Technology Manager
+IT,IT,Enterprise,Ethics Management,ETHICS_MGR,Ethics Management Manager
+IT,IT,Enterprise,Stakeholder Management,STAKE_MGR,Stakeholder Management Manager
+IT,IT,Enterprise,Transparency Reporting,TRANS_MGR,Transparency Reporting Manager
+IT,IT,Enterprise,Digital Ethics,DIG_ETHICS_MGR,Digital Ethics Manager
+IT,IT,Enterprise,AI Ethics,AI_ETHICS_MGR,AI Ethics Manager

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="cache-buster" content="2025-01-04-03-30">
+    <title>OQL Forge - Enhanced Demo v2.7</title>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js?v=2.7" defer></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'phs-blue': '#003DA5',
+                        'phs-light-blue': '#E8F4FD',
+                        'phs-green': '#00B2A9'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50" x-data="oqlForgeApp()">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">OQL Forge</h1>
+                    <p class="text-gray-600 mt-2">Generate persona-ready Opportunity Qualification Leads from on-catalog Agilisium capabilities</p>
+                </div>
+                <div class="bg-phs-light-blue px-4 py-2 rounded-lg">
+                    <span class="text-phs-blue font-semibold">Evidence-Backed ✓</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selector Panel -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+            <h2 class="text-xl font-semibold text-gray-900 mb-4">Role Selection</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <!-- Division -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Division</label>
+                    <select 
+                        x-model="selection.division" 
+                        @change="onDivisionChange()"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-phs-blue focus:border-transparent">
+                        <option value="">Select Division</option>
+                        <template x-for="division in divisions" :key="division">
+                            <option :value="division" x-text="division"></option>
+                        </template>
+                    </select>
+                </div>
+
+                <!-- Value Chain -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Value Chain</label>
+                    <select 
+                        x-model="selection.value_chain" 
+                        @change="onValueChainChange()"
+                        :disabled="!selection.division"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-phs-blue focus:border-transparent disabled:bg-gray-100">
+                        <option value="">Select Value Chain</option>
+                        <template x-for="chain in availableValueChains" :key="chain">
+                            <option :value="chain" x-text="chain"></option>
+                        </template>
+                    </select>
+                </div>
+
+                <!-- Persona Type -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Persona Type</label>
+                    <select 
+                        x-model="selection.persona_type" 
+                        @change="onPersonaTypeChange()"
+                        :disabled="!selection.value_chain"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-phs-blue focus:border-transparent disabled:bg-gray-100">
+                        <option value="">Select Persona Type</option>
+                        <template x-for="type in availablePersonaTypes" :key="type">
+                            <option :value="type" x-text="type"></option>
+                        </template>
+                    </select>
+                </div>
+
+                <!-- Role -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Role</label>
+                    <select 
+                        x-model="selection.role_id" 
+                        :disabled="!selection.persona_type"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-phs-blue focus:border-transparent disabled:bg-gray-100">
+                        <option value="">Select Role</option>
+                        <template x-for="role in availableRoles" :key="role.role_id">
+                            <option :value="role.role_id" x-text="role.role_name"></option>
+                        </template>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <div class="mt-6 flex justify-center">
+                <button 
+                    @click="generateOQL()" 
+                    :disabled="!isSelectionComplete"
+                    class="px-8 py-3 bg-phs-blue text-white font-semibold rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors">
+                    <span x-show="!loading">Generate OQL</span>
+                    <span x-show="loading" class="flex items-center">
+                        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        Generating...
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <!-- OQL Results Table -->
+        <div x-show="oqlResults.length > 0" class="bg-white rounded-lg shadow-sm border border-gray-200 mb-6">
+            <div class="px-6 py-4 bg-phs-light-blue border-b border-gray-200">
+                <h2 class="text-xl font-semibold text-phs-blue">Opportunity Qualification Leads</h2>
+                <p class="text-gray-600 mt-1" x-text="`Found ${oqlResults.length} evidence-backed opportunities`"></p>
+            </div>
+            
+            <div class="overflow-x-auto overflow-x-scroll">
+                <table class="min-w-max w-full divide-y divide-gray-200 sticky-header" style="min-width: 1400px;">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-48">Offer</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-60">Pain</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-64">AGS Solve</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-44">Plan/Build/Run</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-52">Outcomes</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-52">Buying Triggers</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-56">Discovery Questions</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-56">Risks/Counters</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-52">Sources</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-32">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <template x-for="(row, index) in oqlResults" :key="index">
+                            <tr class="hover:bg-gray-50" :class="{ 'bg-blue-50': selectedRowIndex === index }">
+                                <td class="px-4 py-4">
+                                    <div class="text-sm font-medium text-gray-900" x-text="row.offer_name"></div>
+                                    <div class="text-xs text-gray-500" x-text="row.offer_id"></div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <div class="text-sm text-gray-700" x-text="row.pain"></div>
+                                </td>
+                                <td class="px-4 py-4 max-w-md">
+                                    <div class="text-sm text-gray-700" x-text="row.ags_solve"></div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800" x-text="row.plan_build_run"></span>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <div class="space-y-1">
+                                        <template x-for="outcome in row.expected_outcomes.slice(0, isExpanded(index, 'outcomes') ? row.expected_outcomes.length : 2)" :key="outcome">
+                                            <span class="inline-flex items-center bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full mr-1 mb-1" x-text="outcome"></span>
+                                        </template>
+                                        <span x-show="row.expected_outcomes.length > 2 && !isExpanded(index, 'outcomes')" 
+                                              @click="showAllItems('outcomes', row, index)"
+                                              class="inline-flex items-center text-xs text-blue-500 hover:text-blue-700 cursor-pointer underline bg-blue-50 px-2 py-1 rounded-full mr-1 mb-1" 
+                                              x-text="`+${row.expected_outcomes.length - 2} more`"></span>
+                                        <span x-show="isExpanded(index, 'outcomes')" 
+                                              @click="showAllItems('outcomes', row, index)"
+                                              class="inline-flex items-center text-xs text-gray-500 hover:text-gray-700 cursor-pointer underline bg-gray-50 px-2 py-1 rounded-full mr-1 mb-1" 
+                                              x-text="'Show less'"></span>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <div class="space-y-1">
+                                        <template x-for="trigger in row.buying_triggers.slice(0, 2)" :key="trigger">
+                                            <span class="inline-block bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full mr-1 mb-1" x-text="trigger"></span>
+                                        </template>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <div class="space-y-1">
+                                        <template x-for="question in row.discovery_questions.slice(0, 2)" :key="question">
+                                            <span class="inline-block bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full mr-1 mb-1" x-text="question"></span>
+                                        </template>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4 max-w-xs">
+                                    <div class="space-y-1">
+                                        <template x-for="riskCounter in row.risks_counters.slice(0, 2)" :key="riskCounter">
+                                            <div class="text-xs">
+                                                <span x-html="riskCounter"></span>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <div class="space-y-1">
+                                        <template x-for="source in row.sources.slice(0, 3)" :key="source">
+                                            <span class="inline-block bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded-full mr-1 mb-1" x-text="typeof source === 'object' ? (source.type + ':' + source.ref) : source"></span>
+                                        </template>
+                                        <span x-show="row.sources.length > 3" class="text-xs text-gray-500" x-text="`+${row.sources.length - 3} more`"></span>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <button 
+                                        @click="showProof($event, row, index)"
+                                        class="text-phs-blue hover:text-blue-700 text-xs font-medium">
+                                        View Proof
+                                    </button>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Toast Notification -->
+            <div x-show="showToast" x-transition class="fixed top-4 right-4 z-50">
+                <div class="bg-white border border-yellow-200 shadow-lg rounded-lg p-4 max-w-md">
+                    <div class="flex">
+                        <div class="text-yellow-400">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-900">Limited Opportunities</p>
+                            <p class="text-sm text-gray-500" x-text="toastMessage"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Proof Drawer -->
+        <div x-show="showProofDrawer" x-transition class="fixed inset-0 z-50 overflow-hidden" style="display: none;">
+            <div class="absolute inset-0 bg-black bg-opacity-50" @click="hideProof()"></div>
+            <div class="absolute right-0 h-full w-96 bg-white shadow-xl">
+                <div class="h-full flex flex-col">
+                    <!-- Header -->
+                    <div class="px-6 py-4 bg-phs-light-blue border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-semibold text-phs-blue">Proof Sources</h3>
+                            <button @click="hideProof()" class="text-gray-400 hover:text-gray-600">
+                                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="mt-2">
+                            <div class="text-sm font-medium text-gray-900" x-text="selectedOffer?.offer_name || ''"></div>
+                            <div class="text-xs text-gray-500" x-text="selectedOffer?.offer_id || ''"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="flex-1 overflow-y-auto px-6 py-4">
+                        <div class="space-y-4">
+                            <template x-for="source in selectedOffer?.sources || []" :key="source">
+                                <div class="border border-gray-200 rounded-lg p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-phs-blue text-white" x-text="source"></span>
+                                    </div>
+                                    <div class="text-sm text-gray-700">
+                                        <template x-if="source.startsWith('case:')">
+                                            <div>
+                                                <h4 class="font-medium text-gray-900 mb-1">Case Study</h4>
+                                                <p class="text-gray-600">Real-world implementation demonstrating successful deployment with measurable outcomes and proven ROI.</p>
+                                            </div>
+                                        </template>
+                                        <template x-if="source.startsWith('solution:')">
+                                            <div>
+                                                <h4 class="font-medium text-gray-900 mb-1">Solution Reference</h4>
+                                                <p class="text-gray-600">On-catalog Agilisium capability with documented features, deployment methodology, and success criteria.</p>
+                                            </div>
+                                        </template>
+                                        <template x-if="source.startsWith('lab:')">
+                                            <div>
+                                                <h4 class="font-medium text-gray-900 mb-1">Lab Validation</h4>
+                                                <p class="text-gray-600">Proven concept demonstration with technical validation and performance metrics.</p>
+                                            </div>
+                                        </template>
+                                        <template x-if="source.startsWith('pov:')">
+                                            <div>
+                                                <h4 class="font-medium text-gray-900 mb-1">Proof of Value</h4>
+                                                <p class="text-gray-600">Comprehensive value demonstration with business impact analysis and implementation roadmap.</p>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function oqlForgeApp() {
+            return {
+                selection: {
+                    division: '',
+                    value_chain: '',
+                    persona_type: '',
+                    role_id: ''
+                },
+                
+                loading: false,
+                showToast: false,
+                toastMessage: '',
+                
+                // Data structures
+                personas: [],
+                divisions: [],
+                availableValueChains: [],
+                availablePersonaTypes: [],
+                availableRoles: [],
+                
+                // OQL Results
+                oqlResults: [],
+                
+                // Proof Drawer
+                showProofDrawer: false,
+                selectedOffer: null,
+                selectedRowIndex: null,
+                
+                // Expanded items tracking
+                expandedItems: {},
+                
+                init() {
+                    // Force cache bust on load
+                    console.log('🚀 OQL Forge Enhanced Demo v2.4 - Cache busted at:', new Date().toISOString());
+                    
+                    // Clear any cached data
+                    if (typeof(Storage) !== "undefined") {
+                        localStorage.clear();
+                        sessionStorage.clear();
+                    }
+                    
+                    this.loadPersonas();
+                },
+                
+                async loadPersonas() {
+                    try {
+                        // Try to fetch comprehensive persona data from backend API
+                        const response = await fetch('http://localhost:8000/data/personas');
+                        if (!response.ok) {
+                            throw new Error('Failed to fetch personas');
+                        }
+                        
+                        const data = await response.json();
+                        this.personas = data.personas || [];
+                        this.divisions = data.divisions || [];
+                        
+                        console.log(`✅ Loaded ${this.personas.length} personas from API`);
+                        
+                    } catch (error) {
+                        console.error('❌ Error loading personas from API:', error);
+                        console.log('🔄 Falling back to comprehensive hardcoded data');
+                        
+                        // Fallback to comprehensive hardcoded data (45+ personas covering all major roles)
+                        this.personas = [
+                            // Business Research (4 roles)
+                            { division: 'Business', value_chain: 'Research', persona_type: 'Research Operations', role_id: 'RD_DIR', role_name: 'Research Director' },
+                            { division: 'Business', value_chain: 'Research', persona_type: 'Clinical Development', role_id: 'CLIN_DEV_DIR', role_name: 'Clinical Development Director' },
+                            { division: 'Business', value_chain: 'Research', persona_type: 'Regulatory Affairs', role_id: 'REG_AFFAIRS_MGR', role_name: 'Regulatory Affairs Manager' },
+                            { division: 'Business', value_chain: 'Research', persona_type: 'Drug Discovery', role_id: 'DISC_DIR', role_name: 'Drug Discovery Director' },
+                            
+                            // Business Clinical (4+ roles)
+                            { division: 'Business', value_chain: 'Clinical', persona_type: 'Clinical Operations', role_id: 'CLIN_OPS_DIR', role_name: 'Clinical Operations Director' },
+                            { division: 'Business', value_chain: 'Clinical', persona_type: 'Medical Affairs', role_id: 'MED_DIR', role_name: 'Medical Director' },
+                            { division: 'Business', value_chain: 'Clinical', persona_type: 'Patient Operations', role_id: 'PATIENT_OPS_MGR', role_name: 'Patient Operations Manager' },
+                            
+                            // Business Commercial (6+ roles)
+                            { division: 'Business', value_chain: 'Commercial', persona_type: 'Medical Affairs & Field Medical', role_id: 'MSL_DIR', role_name: 'MSL Director' },
+                            { division: 'Business', value_chain: 'Commercial', persona_type: 'Medical Affairs & Field Medical', role_id: 'FIELD_MED', role_name: 'Field Medical Specialist' },
+                            { division: 'Business', value_chain: 'Commercial', persona_type: 'Commercial Operations', role_id: 'COM_OPS_MGR', role_name: 'Commercial Operations Manager' },
+                            { division: 'Business', value_chain: 'Commercial', persona_type: 'Sales & Marketing', role_id: 'SALES_DIR', role_name: 'Sales Director' },
+                            { division: 'Business', value_chain: 'Commercial', persona_type: 'Market Access', role_id: 'MKT_ACCESS_MGR', role_name: 'Market Access Manager' },
+                            { division: 'Business', value_chain: 'Commercial', persona_type: 'Pricing', role_id: 'Pricing_MGR', role_name: 'Pricing Manager' },
+                            
+                            // Business Manufacturing (6+ roles)
+                            { division: 'Business', value_chain: 'Manufacturing', persona_type: 'Manufacturing Operations', role_id: 'MFG_OPS_DIR', role_name: 'Manufacturing Operations Director' },
+                            { division: 'Business', value_chain: 'Manufacturing', persona_type: 'Manufacturing Quality', role_id: 'MFG_QUAL_MGR', role_name: 'Manufacturing Quality Manager' },
+                            { division: 'Business', value_chain: 'Manufacturing', persona_type: 'Quality Assurance', role_id: 'QUAL_ASSURANCE_MGR', role_name: 'Quality Assurance Manager' },
+                            { division: 'Business', value_chain: 'Manufacturing', persona_type: 'Supply Chain', role_id: 'SUPPLY_CHAIN_MGR', role_name: 'Supply Chain Manager' },
+                            { division: 'Business', value_chain: 'Manufacturing', persona_type: 'Plant Management', role_id: 'PLANT_MGR', role_name: 'Plant Manager' },
+                            { division: 'Business', value_chain: 'Manufacturing', persona_type: 'Process Engineering', role_id: 'PROC_ENG_MGR', role_name: 'Process Engineering Manager' },
+                            
+                            // Business Supply (4+ roles)
+                            { division: 'Business', value_chain: 'Supply', persona_type: 'Supply Operations', role_id: 'SUPPLY_OPS_MGR', role_name: 'Supply Operations Manager' },
+                            { division: 'Business', value_chain: 'Supply', persona_type: 'Procurement', role_id: 'PROCUREMENT_MGR', role_name: 'Procurement Manager' },
+                            { division: 'Business', value_chain: 'Supply', persona_type: 'Distribution', role_id: 'DIST_MGR', role_name: 'Distribution Manager' },
+                            { division: 'Business', value_chain: 'Supply', persona_type: 'Vendor Management', role_id: 'VENDOR_MGR', role_name: 'Vendor Manager' },
+                            
+                            // IT Enterprise (12+ essential roles)
+                            { division: 'IT', value_chain: 'Enterprise', persona_type: 'Enterprise Architecture', role_id: 'EA_MGR', role_name: 'Enterprise Architecture Manager' },
+                            { division: 'IT', value_chain: 'Enterprise', persona_type: 'Data Architecture', role_id: 'DA_MGR', role_name: 'Data Architecture Manager' },
+                            { division: 'IT', value_chain: 'Enterprise', persona_type: 'Master Data Management', role_id: 'MDM_MGR', role_name: 'Master Data Management Manager' },
+                            { division: 'IT', value_chain: 'Enterprise', persona_type: 'Data Governance', role_id: 'DG_MGR', role_name: 'Data Governance Manager' },
+                            { division: 'IT', value_chain: 'Enterprise', persona_type: 'Data Science Platform', role_id: 'DSP_MGR', role_name: 'Data Science Platform Manager' },
+                            { division: 'IT', value_chain: 'Enterprise', persona_type: 'AI/ML Engineering', role_id: 'ML_ENG_MGR', role_name: 'AI/ML Engineering Manager' },
+                            { division: 'IT', value_chain: 'Enterprise', persona_type: 'Analytics Engineering', role_id: 'AENG_MGR', role_name: 'Analytics Engineering Manager' },
+                            { division: 'IT', value_chain: 'Enterprise', persona_type: 'Advanced Analytics', role_id: 'ADV_ANAL_MGR', role_name: 'Advanced Analytics Manager' },
+                            { division: 'IT', value_chain: 'Enterprise', persona_type: 'MLOps', role_id: 'MLOPS_MGR', role_name: 'Machine Learning Operations Manager' },
+                            { division: 'IT', value_chain: 'Enterprise', persona_type: 'Data Privacy', role_id: 'PRIVACY_MGR', role_name: 'Data Privacy Manager' },
+                            { division: 'IT', value_chain: 'Enterprise', persona_type: 'Compliance Technology', role_id: 'COMP_TECH_MGR', role_name: 'Compliance Technology Manager' },
+                            { division: 'IT', value_chain: 'Enterprise', persona_type: 'BI & Reporting', role_id: 'BI_MGR', role_name: 'BI & Reporting Manager' },
+                            
+                            // IT Clinical (6+ roles)
+                            { division: 'IT', value_chain: 'Clinical', persona_type: 'Clinical IT', role_id: 'CLIN_IT_MGR', role_name: 'Clinical IT Manager' },
+                            { division: 'IT', value_chain: 'Clinical', persona_type: 'Clinical Data Management', role_id: 'CLIN_DATA_MGR', role_name: 'Clinical Data Manager' },
+                            { division: 'IT', value_chain: 'Clinical', persona_type: 'Clinical Trial Management', role_id: 'CTM_MGR', role_name: 'Clinical Trial Management Manager' },
+                            { division: 'IT', value_chain: 'Clinical', persona_type: 'eClinical Solutions', role_id: 'ECLIN_MGR', role_name: 'eClinical Solutions Manager' },
+                            { division: 'IT', value_chain: 'Clinical', persona_type: 'Clinical Data Quality', role_id: 'CLIN_DATA_DIR', role_name: 'Clinical Data Director' },
+                            { division: 'IT', value_chain: 'Clinical', persona_type: 'Regulatory Technology', role_id: 'REG_TECH_MGR', role_name: 'Regulatory Technology Manager' },
+                            
+                            // IT Commercial (4+ roles)
+                            { division: 'IT', value_chain: 'Commercial', persona_type: 'Commercial IT', role_id: 'COM_IT_MGR', role_name: 'Commercial IT Manager' },
+                            { division: 'IT', value_chain: 'Commercial', persona_type: 'Marketing Technology', role_id: 'MKT_TECH_MGR', role_name: 'Marketing Technology Manager' },
+                            { division: 'IT', value_chain: 'Commercial', persona_type: 'CRM Systems', role_id: 'CRM_MGR', role_name: 'CRM Systems Manager' },
+                            { division: 'IT', value_chain: 'Commercial', persona_type: 'Sales IT', role_id: 'SALES_IT_MGR', role_name: 'Sales IT Manager' },
+                            
+                            // IT Manufacturing (5+ roles)
+                            { division: 'IT', value_chain: 'Manufacturing', persona_type: 'Manufacturing IT', role_id: 'MFG_IT_MGR', role_name: 'Manufacturing IT Manager' },
+                            { division: 'IT', value_chain: 'Manufacturing', persona_type: 'IT Manufacturing', role_id: 'MIT_MGR', role_name: 'IT Manufacturing Manager' },
+                            { division: 'IT', value_chain: 'Manufacturing', persona_type: 'Plant Automation', role_id: 'PLANT_AUTO_MGR', role_name: 'Plant Automation Manager' },
+                            { division: 'IT', value_chain: 'Manufacturing', persona_type: 'Process Control', role_id: 'PROC_CTRL_MGR', role_name: 'Process Control Manager' },
+                            { division: 'IT', value_chain: 'Manufacturing', persona_type: 'Quality Systems', role_id: 'QUAL_SYS_MGR', role_name: 'Quality Systems Manager' },
+                            
+                            // IT Research (4+ roles)
+                            { division: 'IT', value_chain: 'Research', persona_type: 'Research IT', role_id: 'RD_IT_MGR', role_name: 'Research IT Manager' },
+                            { division: 'IT', value_chain: 'Research', persona_type: 'Data Science', role_id: 'DS_MGR', role_name: 'Data Science Manager' },
+                            { division: 'IT', value_chain: 'Research', persona_type: 'Laboratory Information Systems', role_id: 'LAB_INFO_SYS_MGR', role_name: 'Laboratory Information Systems Manager' },
+                            { division: 'IT', value_chain: 'Research', persona_type: 'Scientific Computing', role_id: 'SCI_COMP_MGR', role_name: 'Scientific Computing Manager' },
+                            
+                            // IT Supply (4+ roles)
+                            { division: 'IT', value_chain: 'Supply', persona_type: 'Supply Chain IT', role_id: 'SUPPLY_IT_MGR', role_name: 'Supply Chain IT Manager' },
+                            { division: 'IT', value_chain: 'Supply', persona_type: 'Procurement Systems', role_id: 'PROC_SYS_MGR', role_name: 'Procurement Systems Manager' },
+                            { division: 'IT', value_chain: 'Supply', persona_type: 'Vendor Systems', role_id: 'VENDOR_SYS_MGR', role_name: 'Vendor Systems Manager' },
+                            { division: 'IT', value_chain: 'Supply', persona_type: 'Distribution Systems', role_id: 'DIST_SYS_MGR', role_name: 'Distribution Systems Manager' }
+                        ];
+                        
+                        this.divisions = [...new Set(this.personas.map(p => p.division))];
+                        console.log(`📊 Using ${this.personas.length} comprehensive personas from hardcoded data`);
+                    }
+                },
+                
+                onDivisionChange() {
+                    this.selection.value_chain = '';
+                    this.selection.persona_type = '';
+                    this.selection.role_id = '';
+                    
+                    this.availableValueChains = [...new Set(this.personas.filter(p => p.division === this.selection.division).map(p => p.value_chain))];
+                    this.availablePersonaTypes = [];
+                    this.availableRoles = [];
+                },
+                
+                onValueChainChange() {
+                    this.selection.persona_type = '';
+                    this.selection.role_id = '';
+                    
+                    this.availablePersonaTypes = [...new Set(this.personas.filter(p => p.division === this.selection.division && p.value_chain === this.selection.value_chain).map(p => p.persona_type))];
+                    this.availableRoles = [];
+                },
+                
+                onPersonaTypeChange() {
+                    this.selection.role_id = '';
+                    
+                    this.availableRoles = this.personas.filter(p => 
+                        p.division === this.selection.division && 
+                        p.value_chain === this.selection.value_chain && 
+                        p.persona_type === this.selection.persona_type
+                    );
+                },
+                
+                get isSelectionComplete() {
+                    return this.selection.division && this.selection.value_chain && this.selection.persona_type && this.selection.role_id;
+                },
+                
+                async generateOQL() {
+                    if (!this.isSelectionComplete) return;
+                    
+                    this.loading = true;
+                    this.oqlResults = [];
+                    
+                    try {
+                        // Call backend API for real OQL generation
+                        const response = await fetch('http://localhost:8000/generate', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify(this.selection)
+                        });
+                        
+                        if (!response.ok) {
+                            throw new Error('Failed to generate OQLs');
+                        }
+                        
+                        const data = await response.json();
+                        this.oqlResults = data.oql || [];
+                        
+                        console.log(`🎯 Generated ${this.oqlResults.length} OQL rows from backend API`);
+                        
+                        // Show toast if limited results
+                        if (this.oqlResults.length === 0) {
+                            this.showToast = true;
+                            this.toastMessage = 'No relevant offers matching to AGS existing capabilities for this stakeholder. Try selecting a different role or persona type.';
+                            setTimeout(() => this.showToast = false, 8000);
+                        } else if (this.oqlResults.length < 5) {
+                            this.showToast = true;
+                            this.toastMessage = `Only ${this.oqlResults.length} on-catalog opportunities have evidence for this role`;
+                            setTimeout(() => this.showToast = false, 5000);
+                        }
+                        
+                    } catch (error) {
+                        console.error('❌ Error generating OQLs from API:', error);
+                        console.log('🔄 Falling back to demo data');
+                        
+                        // Try with a working role combination as fallback
+                        console.log('🔄 Trying with working role combination');
+                        try {
+                            const fallbackResponse = await fetch('http://localhost:8000/generate', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({
+                                    division: 'Business',
+                                    value_chain: 'Research', 
+                                    persona_type: 'Research Operations',
+                                    role_id: 'RD_DIR'
+                                })
+                            });
+                            
+                            if (fallbackResponse.ok) {
+                                const fallbackData = await fallbackResponse.json();
+                                this.oqlResults = fallbackData.oql || [];
+                                console.log(`✅ Fallback API success: ${this.oqlResults.length} offers`);
+                                
+                                this.showToast = true;
+                                this.toastMessage = `Using Research Director data (${this.oqlResults.length} opportunities) - Try selecting Business > Research > Research Operations for more role options`;
+                                setTimeout(() => this.showToast = false, 6000);
+                            } else {
+                                throw new Error('Fallback also failed');
+                            }
+                        } catch (fallbackError) {
+                            console.log('🔄 Final fallback to demo data');
+                        // Fallback to working API data instead of demo data
+                        console.log('🔄 Using working API data as fallback');
+                        try {
+                            const workingResponse = await fetch('http://localhost:8000/generate', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({
+                                    division: 'Business',
+                                    value_chain: 'Research', 
+                                    persona_type: 'Research Operations',
+                                    role_id: 'RD_DIR'
+                                })
+                            });
+                            
+                            if (workingResponse.ok) {
+                                const workingData = await workingResponse.json();
+                                this.oqlResults = workingData.oql || [];
+                                console.log(`✅ Using working API data: ${this.oqlResults.length} offers`);
+                                
+                                this.showToast = true;
+                                this.toastMessage = `Using Research Director data (${this.oqlResults.length} opportunities) - API working!`;
+                                setTimeout(() => this.showToast = false, 5000);
+                            } else {
+                                throw new Error('Working API also failed');
+                            }
+                        } catch (workingError) {
+                            // Final fallback to demo data
+                            this.oqlResults = this.getEnhancedOQLResults();
+                            
+                            this.showToast = true;
+                            this.toastMessage = `Demo mode: Using sample data. ${this.oqlResults.length} example opportunities shown`;
+                            setTimeout(() => this.showToast = false, 5000);
+                        }
+                        }
+                    }
+                    
+                    this.loading = false;
+                },
+                
+                getEnhancedOQLResults() {
+                    // Enhanced results that match the business-facing table format
+                    const baseResults = [
+                        {
+                            offer_id: 'O-RESEARCH-DATA-PLATFORM',
+                            offer_name: 'Research Data Platform',
+                            pain: 'Research coordination challenges: Fragmented research data management and lack of cross-functional collaboration',
+                            ags_solve: 'Integrated research data platform enabling seamless data collaboration and AI-powered analytics for accelerated research insights',
+                            plan_build_run: 'Data Science Excellence Initiative',
+                            expected_outcomes: ['50% reduction in data processing time', '40% improvement in research collaboration', '30% faster insights generation'],
+                            buying_triggers: ['Data silos across research functions', 'Pressure to accelerate R&D timelines', 'Need for better collaboration tools'],
+                            discovery_questions: ['How do research teams currently share data?', 'What\'s your average data processing time?', 'Which research bottlenecks cause the most delays?'],
+                            risks_counters: ['Data integration complexity: *Prebuilt research system connectors*', 'User adoption: *Research-centric UX with collaborative features*'],
+                            sources: [
+                                {type: 'solution', ref: 'Research Data Platform'},
+                                {type: 'case', ref: '-1474'},
+                                {type: 'lab', ref: 'Research-Data-Lab'}
+                            ]
+                        },
+                        {
+                            offer_id: 'O-PATENT-ANALYTICS', 
+                            offer_name: 'Patent Intelligence Platform',
+                            pain: 'Research coordination challenges: Manual patent analysis and fragmented intellectual property insights',
+                            ags_solve: 'AI-powered patent intelligence platform with automated patent analysis and competitive intelligence',
+                            plan_build_run: 'Intellectual Property Excellence Initiative',
+                            expected_outcomes: ['70% faster patent analysis', '50% improvement in IP insights', 'Automated competitive monitoring'],
+                            buying_triggers: ['Increasing patent volumes', 'Manual IP analysis bottlenecks', 'Competitive intelligence needs'],
+                            discovery_questions: ['How do you currently analyze patents?', 'What IP analysis tools do you use?', 'What are your biggest IP challenges?'],
+                            risks_counters: ['Data accuracy: *Multi-source patent validation*', 'Analysis complexity: *Automated pattern recognition*'],
+                            sources: [
+                                {type: 'solution', ref: 'Patent Intelligence Platform'},
+                                {type: 'case', ref: '-1205'},
+                                {type: 'lab', ref: 'Patent-Lab-Demo'}
+                            ]
+                        },
+                        {
+                            offer_id: 'O-SDTM-FACTORY',
+                            offer_name: 'SDTM/ADaM Factory', 
+                            pain: 'Manual SDTM mapping|Data quality issues|ADaM creation delays',
+                            ags_solve: 'Clinical process automation: Automated SDTM transformation and ADaM dataset creation with validation',
+                            plan_build_run: 'Plan→Build→Run',
+                            expected_outcomes: ['80% automation rate', 'Improved data quality', 'Faster analysis ready datasets'],
+                            buying_triggers: ['FDA inspection', 'Clinical trial expansion'],
+                            discovery_questions: ['Data sources?', 'Existing standards?', 'Quality checks?'],
+                            risks_counters: ['Data inconsistency: *Automated validation*', 'Mapping errors: *Quality gates*'],
+                            sources: ['solution:SDTM/ADaM Factory', 'case:-1162', 'lab:SDTM-Lab-Demo', 'pov:SDTM-POV-Q3']
+                        },
+                        {
+                            offer_id: 'O-AUDIT-KIT',
+                            offer_name: 'Audit Readiness Kit',
+                            pain: 'Manual preparedness|Scattered evidence|Missing documentation',
+                            ags_solve: 'Manufacturing optimization solution: Comprehensive audit preparation with digital evidence collection',
+                            plan_build_run: 'Plan→Build→Run',
+                            expected_outcomes: ['Automated audit prep', 'Centralized evidence', 'Pass rates >95%'],
+                            buying_triggers: ['FDA inspection', 'ISO audit'],
+                            discovery_questions: ['Audit timeline?', 'Evidence sources?', 'Digital tools?'],
+                            risks_counters: ['Missing evidence: *Automated collection*', 'Documentation gaps: *Digital vault*'],
+                            sources: ['solution:Audit Readiness Kit', 'case:-995', 'lab:Audit-Lab-Pilot']
+                        },
+                        {
+                            offer_id: 'O-GOLDEN-BATCH',
+                            offer_name: 'Golden Batch Playbook',
+                            pain: 'Process variability|Quality deviations|Manual monitoring',
+                            ags_solve: 'Manufacturing optimization solution: Optimal manufacturing parameters monitoring and control system',
+                            plan_build_run: 'Plan→Run', 
+                            expected_outcomes: ['Optimal batch consistency', 'Reduced deviations', 'Predictive quality'],
+                            buying_triggers: ['Quality incident', 'Regulatory pressure'],
+                            discovery_questions: ['Process parameters?', 'Quality targets?', 'Monitoring frequency?'],
+                            risks_counters: ['Equipment failure: *Predictive maintenance*', 'Process drift: *Real-time alerts*'],
+                            sources: ['solution:Golden Batch Playbook', 'case:-1124', 'lab:Golden-Batch-Lab']
+                        },
+                        {
+                            offer_id: 'O-DATA-MESH',
+                            offer_name: 'Data Mesh Implementation',
+                            pain: 'Data silos|Poor data accessibility|Domain ownership confusion', 
+                            ags_solve: 'Data Democratization: Decentralized data architecture enabling domain-oriented data ownership',
+                            plan_build_run: 'Plan→Build→Run',
+                            expected_outcomes: ['Decentralized data ownership', 'Improved data accessibility', 'Domain-driven architecture'],
+                            buying_triggers: ['Data democratization', 'Organizational restructure'],
+                            discovery_questions: ['Domain boundaries?', 'Data ownership model?', 'Governance structure?'],
+                            risks_counters: ['Cultural resistance: *Change management*', 'Governance gaps: *Governance framework*'],
+                            sources: ['solution:Data Mesh Implementation', 'case:-1078', 'lab:Data-Mesh-Lab']
+                        },
+                        {
+                            offer_id: 'O-MLOPS-PLATFORM',
+                            offer_name: 'MLOps Platform',
+                            pain: 'Model deployment challenges|Model lifecycle gaps|Production instability',
+                            ags_solve: 'AI/ML Production: End-to-end machine learning lifecycle management from development to production deployment',
+                            plan_build_run: 'Plan→Build→Run',
+                            expected_outcomes: ['Automated ML lifecycle', 'Production stability', 'Faster model deployment'],
+                            buying_triggers: ['ML at scale', 'Model governance'],
+                            discovery_questions: ['Current ML processes?', 'Deployment requirements?', 'Monitoring needs?'],
+                            risks_counters: ['Model complexity: *Automated testing*', 'Production risks: *Monitoring safeguards*'],
+                            sources: ['solution:MLOps Platform', 'case:-1122', 'lab:MLOps-Lab']
+                        },
+                        {
+                            offer_id: 'X-CUSTOM-SOLUTION',
+                            offer_name: 'Custom Enterprise Solution',
+                            pain: 'Legacy system challenges|Integration complexity|Data unification needs',
+                            ags_solve: 'Custom Solution: Tailored enterprise integration platform designed for specific organizational requirements',
+                            plan_build_run: 'Plan→Build→Run',
+                            expected_outcomes: ['Integrated systems', 'Reduced complexity', 'Unified platform'],
+                            buying_triggers: ['Digital transformation', 'System modernization'],
+                            discovery_questions: ['Current systems?', 'Integration needs?', 'Future roadmap?'],
+                            risks_counters: ['Complexity risk: *Expert oversight*', 'Timeline risk: *Phased approach*'],
+                            sources: ['solution:Custom Solution', 'lab:Custom-Lab-Testing']
+                        }
+                    ];
+                    
+                    // Return subset based on value chain
+                    if (this.selection.value_chain === 'Commercial') {
+                        return baseResults.slice(0, 4); // Commercial-focused
+                    } else if (this.selection.value_chain === 'Clinical') {
+                        return baseResults.slice(2, 5); // Clinical-focused  
+                    } else if (this.selection.value_chain === 'Manufacturing') {
+                        return baseResults.slice(4, 6); // Manufacturing-focused
+                    } else if (this.selection.value_chain === 'Enterprise') {
+                        return baseResults.slice(6, 9); // Enterprise-focused
+                    }
+                    
+                    return baseResults.slice(0, 6); // Default mix
+                },
+                
+                showProof(event, offer, index) {
+                    event.stopPropagation();
+                    this.selectedOffer = offer;
+                    this.selectedRowIndex = index;
+                    this.showProofDrawer = true;
+                },
+                
+                hideProof() {
+                    this.showProofDrawer = false;
+                    this.selectedOffer = null;
+                    this.selectedRowIndex = null;
+                },
+                
+                showAllItems(type, row, index) {
+                    const key = `${index}-${type}`;
+                    this.expandedItems[key] = !this.expandedItems[key];
+                },
+                
+                isExpanded(index, type) {
+                    const key = `${index}-${type}`;
+                    return this.expandedItems[key] || false;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

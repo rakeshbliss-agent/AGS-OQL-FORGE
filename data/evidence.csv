@@ -1,0 +1,168 @@
+evidence_id,offer_id,type,ref,title,client_safe
+E-MS-001,O-MSL-SLIDES,solution,MSL Slide Generator,MSL Slide Generator Solution,True
+E-MS-002,O-MSL-SLIDES,case,-1211,Pharma Client MSL Deployment,True
+E-MS-003,O-MSL-SLIDES,lab,MSL-Lab-POC,MSL Lab Proof of Concept,True
+E-MS-004,O-MSL-SLIDES,pov,MSL-POV-2024,MSL Proof of Value 2024,True
+E-PD-001,O-PAYER-DOSSIER,solution,Payer Dossier Accelerator,Payer Dossier Accelerator Solution,True
+E-PD-002,O-PAYER-DOSSIER,case,-883,Payer Contract Optimization Project,True
+E-PD-003,O-PAYER-DOSSIER,lab,Payer-Lab-Testing,Payer Laboratory Testing,True
+E-ST-001,O-SDTM-FACTORY,solution,SDTM/ADaM Factory,SDTM/ADaM Factory Solution,True
+E-ST-002,O-SDTM-FACTORY,case,-1162,Clinical Data Transformation Success,True
+E-ST-003,O-SDTM-FACTORY,lab,SDTM-Lab-Demo,SDTM Laboratory Demonstration,True
+E-ST-004,O-SDTM-FACTORY,pov,SDTM-POV-Q3,SDTM Proof of Value Q3,True
+E-AK-001,O-AUDIT-KIT,solution,Audit Readiness Kit,Audit Readiness Kit Solution,True
+E-AK-002,O-AUDIT-KIT,case,-995,Manufacturing Audit Excellence,True
+E-AK-003,O-AUDIT-KIT,lab,Audit-Lab-Pilot,Audit Laboratory Pilot,True
+E-GB-001,O-GOLDEN-BATCH,solution,Golden Batch Playbook,Golden Batch Playbook Solution,True
+E-GB-002,O-GOLDEN-BATCH,case,-1124,Manufacturing Optimization Program,True
+E-GB-003,O-GOLDEN-BATCH,lab,Golden-Batch-Lab,Golden Batch Laboratory Test,True
+E-CT-001,O-CLIN-TRIAL-MGR,solution,Clinical Trial Management System,Clinical Trial Management System Solution,True
+E-CT-002,O-CLIN-TRIAL-MGR,case,-1087,Trial Management Automation Success,True
+E-CT-003,O-CLIN-TRIAL-MGR,lab,CTM-Lab-Validation,Clinical Trial Lab Validation,True
+E-MM-001,O-MOBILE-MED-STATION,solution,Mobile Medical Station,Portable Manufacturing Control Solution,True
+E-MM-002,O-MOBILE-MED-STATION,case,-1023,Mobile Operations Implementation,True
+E-MM-003,O-MOBILE-MED-STATION,lab,Mobile-Lab-PoC,Mobile Laboratory Proof of Concept,True
+E-PS-001,O-PROTOCOL-SIM,solution,Protocol Simulation Engine,Protocol Simulation Engine Solution,True
+E-PS-002,O-PROTOCOL-SIM,case,-1189,Protocol Optimization Study,True
+E-PS-003,O-PROTOCOL-SIM,lab,Protocol-Lab-Test,Protocol Laboratory Test,True
+E-SH-001,O-SERIALIZATION-HUB,solution,Serialization Hub,Pharmaceutical Serialization Solution,True
+E-SH-002,O-SERIALIZATION-HUB,case,-1034,Serialization Deployment Success,True
+E-SH-003,O-SERIALIZATION-HUB,lab,Serialization-Lab-POC,Serialization Laboratory POC,True
+E-MF-001,O-MESSAGE-FACTORY,solution,Message Factory,Enterprise Integration Platform,True
+E-MF-002,O-MESSAGE-FACTORY,case,-1056,Message Integration Success,True
+E-MF-003,O-MESSAGE-FACTORY,lab,Message-Lab-Test,Message Factory Lab Test,True
+E-DM-001,O-DATA-MESH,solution,Data Mesh Implementation,Data Mesh Platform Solution,True
+E-DM-002,O-DATA-MESH,case,-1078,Data Mesh Transformation,True
+E-DM-003,O-DATA-MESH,lab,Data-Mesh-Lab,Data Mesh Laboratory,True
+E-DC-001,O-DATA-CATALOG,solution,Data Catalog Solution,Enterprise Data Catalog Platform,True
+E-DC-002,O-DATA-CATALOG,case,-1100,Data Catalog Deployment,True
+E-DC-003,O-DATA-CATALOG,lab,Data-Catalog-Lab,Data Catalog Lab Environment,True
+E-MOP-001,O-MLOPS-PLATFORM,solution,MLOps Platform,MLOps Lifecycle Management Solution,True
+E-MOP-002,O-MLOPS-PLATFORM,case,-1122,MLOps Implementation Success,True
+E-MOP-003,O-MLOPS-PLATFORM,lab,MLOps-Lab,MLOps Laboratory Environment,True
+E-RTA-001,O-REAL-TIME-ANALYTICS,solution,Real-time Analytics Platform,Stream Processing Analytics Solution,True
+E-RTA-002,O-REAL-TIME-ANALYTICS,case,-1144,Real-time Analytics Success,True
+E-RTA-003,O-REAL-TIME-ANALYTICS,lab,Real-time-Lab-PoC,Real-time Analytics Lab POC,True
+E-PM-001,O-PREDICTIVE-MAINTENANCE,solution,Predictive Maintenance Suite,IoT-Enabled Maintenance Solution,True
+E-PM-002,O-PREDICTIVE-MAINTENANCE,case,-1166,Predictive Maintenance Deployment,True
+E-PM-003,O-PREDICTIVE-MAINTENANCE,lab,Pred-Maint-Lab,Predictive Maintenance Lab,True
+E-CTA-001,O-CLINICAL-TRIAL-ANALYTICS,solution,Clinical Trial Analytics Platform,Advanced Clinical Analytics Solution,True
+E-CTA-002,O-CLINICAL-TRIAL-ANALYTICS,case,-1188,Clinical Analytics Success,True
+E-CTA-003,O-CLINICAL-TRIAL-ANALYTICS,lab,Clin-Analytics-Lab,Clinical Analytics Laboratory,True
+E-CRA-001,O-CRM-ANALYTICS,solution,CRM Analytics Solution,Customer Relationship Analytics Platform,True
+E-CRA-002,O-CRM-ANALYTICS,case,-1210,CRM Analytics Success,True
+E-CRA-003,O-CRM-ANALYTICS,lab,CRM-Analytics-Lab,CRM Analytics Lab Environment,True
+E-SCV-001,O-SUPPLY-CHAIN-VISIBILITY,solution,Supply Chain Visibility Platform,End-to-End Visibility Solution,True
+E-SCV-002,O-SUPPLY-CHAIN-VISIBILITY,case,-1232,Supply Chain Visibility Success,True
+E-SCV-003,O-SUPPLY-CHAIN-VISIBILITY,lab,SCV-Lab-PoC,Supply Chain Visibility Lab POC,True
+E-FD-001,O-FRAUD-DETECTION,solution,AI-Powered Fraud Detection,Machine Learning Fraud Detection,True
+E-FD-002,O-FRAUD-DETECTION,case,-1254,Fraud Detection Success,True
+E-FD-003,O-FRAUD-DETECTION,lab,Fraud-Detection-Lab,AI Fraud Detection Lab,True
+E-RR-001,O-REGULATORY-REPORTING,solution,Regulatory Reporting Automation,Automated Report Generation Platform,True
+E-RR-002,O-REGULATORY-REPORTING,case,-1276,Regulatory Reporting Success,True
+E-RR-003,O-REGULATORY-REPORTING,lab,Reg-Report-Lab,Regulatory Reporting Lab,True
+E-DPP-001,O-DATA-PRIVACY-PLATFORM,solution,Data Privacy Management Platform,Privacy Compliance Automation,True
+E-DPP-002,O-DATA-PRIVACY-PLATFORM,case,-1298,Data Privacy Implementation,True
+E-DPP-003,O-DATA-PRIVACY-PLATFORM,lab,Privacy-Lab-Env,Privacy Platform Lab Environment,True
+E-BIS-001,O-BI-SELF-SERVICE,solution,Self-Service BI Platform,Democratized Business Intelligence Solution,True
+E-BIS-002,O-BI-SELF-SERVICE,case,-1320,Self-Service BI Success,True
+E-BIS-003,O-BI-SELF-SERVICE,lab,BI-Lab-Demo,Self-Service BI Laboratory Demo,True
+E-CDL-001,O-CLINICAL-DATA-LAKE,solution,Clinical Data Lakehouse,Unified Clinical Data Platform,True
+E-CDL-002,O-CLINICAL-DATA-LAKE,case,-1342,Clinical Data Lake Success,True
+E-CDL-003,O-CLINICAL-DATA-LAKE,lab,Clinical-Lake-Lab,Clinical Data Lake Laboratory,True
+E-MAD-001,O-MARKET-ACCESS-DASHBOARD,solution,Market Access Intelligence Dashboard,Real-time Market Access Platform,True
+E-MAD-002,O-MARKET-ACCESS-DASHBOARD,case,-1364,Market Access Success,True
+E-MAD-003,O-MARKET-ACCESS-DASHBOARD,lab,Market-Access-Lab,Market Access Lab Environment,True
+E-PMS-001,O-PROCESS-MINING-SUITE,solution,Process Mining Suite,Process Discovery and Optimization,True
+E-PMS-002,O-PROCESS-MINING-SUITE,case,-1386,Process Mining Success,True
+E-PMS-003,O-PROCESS-MINING-SUITE,lab,Process-Mining-Lab,Process Mining Laboratory,True
+E-DTP-001,O-DIGITAL-TWIN-PLATFORM,solution,Digital Twin Platform,Asset Simulation and Optimization,True
+E-DTP-002,O-DIGITAL-TWIN-PLATFORM,case,-1408,Digital Twin Success,True
+E-DTP-003,O-DIGITAL-TWIN-PLATFORM,lab,Twin-Lab-Pilot,Digital Twin Lab Pilot,True
+E-RPA-001,O-RPA-AUTOMATION,solution,Robotic Process Automation Suite,Workflow Automation Platform,True
+E-RPA-002,O-RPA-AUTOMATION,case,-1430,RPA Implementation Success,True
+E-RPA-003,O-RPA-AUTOMATION,lab,RPA-Lab-Test,Robotic Process Automation Lab,True
+E-CDP-001,O-CLINICAL-DECISIONS-PLATFORM,solution,Clinical Decision Support Platform,Evidence-Based Decision Support,True
+E-CDP-002,O-CLINICAL-DECISIONS-PLATFORM,case,-1452,Clinical Decision Support Success,True
+E-CDP-003,O-CLINICAL-DECISIONS-PLATFORM,lab,Clinical-Dec-Lab,Clinical Decision Lab Environment,True
+E-RDP-001,O-RESEARCH-DATA-PLATFORM,solution,Research Data Platform,Unified Research Analytics Solution,True
+E-RDP-002,O-RESEARCH-DATA-PLATFORM,case,-1474,Research Data Success,True
+E-RDP-003,O-RESEARCH-DATA-PLATFORM,lab,Research-Data-Lab,Research Data Laboratory,True
+E-MES-001,O-MANUFACTURING-EXECUTION,solution,Manufacturing Execution System,Real-time Manufacturing Control,True
+E-MES-002,O-MANUFACTURING-EXECUTION,case,-1496,Manufacturing Execution Success,True
+E-MES-003,O-MANUFACTURING-EXECUTION,lab,MES-Lab-Env,Manufacturing Execution Lab,True
+E-CDP2-001,O-CLINICAL-DOCUMENTATION,solution,eClinical Documentation Platform,Electronic Documentation Management,True
+E-CDP2-002,O-CLINICAL-DOCUMENTATION,case,-1518,Clinical Documentation Success,True
+E-CDP2-003,O-CLINICAL-DOCUMENTATION,lab,Clin-Doc-Lab,Clinical Documentation Lab,True
+E-QM-001,O-QUALITY-MANAGEMENT,solution,Digital Quality Management System,Integrated Quality Platform,True
+E-QM-002,O-QUALITY-MANAGEMENT,case,-1540,Quality Management Success,True
+E-QM-003,O-QUALITY-MANAGEMENT,lab,Quality-Lab-Demo,Quality Management Lab Demo,True
+E-SCF-001,O-SUPPLY-CHAIN-FORECASTING,solution,Sales & Operations Planning Platform,Demand Forecasting Solution,True
+E-SCF-002,O-SUPPLY-CHAIN-FORECASTING,case,-1562,Supply Chain Forecasting Success,True
+E-SCF-003,O-SUPPLY-CHAIN-FORECASTING,lab,SC-Forecast-Lab,Supply Chain Forecast Lab,True
+E-PE-001,O-PATIENT-ENGAGEMENT,solution,Patient Engagement Platform,Digital Patient Solutions,True
+E-PE-002,O-PATIENT-ENGAGEMENT,case,-1584,Patient Engagement Success,True
+E-PE-003,O-PATIENT-ENGAGEMENT,lab,Patient-Eng-Lab,Patient Engagement Lab,True
+E-MDH-001,O-MASTER-DATA-HUB,solution,Master Data Management Hub,Centralized Data Management,True
+E-MDH-002,O-MASTER-DATA-HUB,case,-1606,Master Data Hub Success,True
+E-MDH-003,O-MASTER-DATA-HUB,lab,MDM-Lab-Test,Master Data Lab Test,True
+E-CAI-001,O-CLINICAL-AI,solution,Clinical AI Platform,AI-Powered Clinical Insights,True
+E-CAI-002,O-CLINICAL-AI,case,-1628,Clinical AI Success,True
+E-CAI-003,O-CLINICAL-AI,lab,Clinical-AI-Lab,Clinical AI Laboratory,True
+E-CSC-001,O-CYBER-SECURITY-CENTER,solution,Security Operations Center,24/7 Security Monitoring Platform,True
+E-CSC-002,O-CYBER-SECURITY-CENTER,case,-1650,Security Operations Success,True
+E-CSC-003,O-CYBER-SECURITY-CENTER,lab,SOC-Lab-Pilot,SOC Laboratory Pilot,True
+E-DPA-001,O-DEVOPS-PIPELINE,solution,DevOps Pipeline Automation,CI/CD Automation Platform,True
+E-DPA-002,O-DEVOPS-PIPELINE,case,-1672,DevOps Pipeline Success,True
+E-DPA-003,O-DEVOPS-PIPELINE,lab,DevOps-Lab-Demo,DevOps Lab Demonstration,True
+E-CM-001,O-CLOUD-MIGRATION,solution,Cloud Migration Platform,Automated Migration Solution,True
+E-CM-002,O-CLOUD-MIGRATION,case,-1694,Cloud Migration Success,True
+E-CM-003,O-CLOUD-MIGRATION,lab,Cloud-Mig-Lab,Cloud Migration Laboratory,True
+E-DLM-001,O-DATA-LINEAGE-MAPPER,solution,Data Lineage Mapping Tool,Automated Lineage Discovery,True
+E-DLM-002,O-DATA-LINEAGE-MAPPER,case,-1716,Data Lineage Success,True
+E-DLM-003,O-DATA-LINEAGE-MAPPER,lab,Lineage-Lab-Test,Data Lineage Lab Test,True
+E-CTB-001,O-CLINICAL-TRIAL-BUDGETING,solution,Clinical Trial Budgeting Platform,Predictive Financial Modeling,True
+E-CTB-002,O-CLINICAL-TRIAL-BUDGETING,case,-1738,Clinical Budgeting Success,True
+E-CTB-003,O-CLINICAL-TRIAL-BUDGETING,lab,Budget-Lab-Demo,Budgeting Lab Demonstration,True
+E-RSP-001,O-REGULATORY-SUBMISSION,solution,Electronic Regulatory Submission Platform,Automated Submission Workflow,True
+E-RSP-002,O-REGULATORY-SUBMISSION,case,-1760,Regulatory Submission Success,True
+E-RSP-003,O-REGULATORY-SUBMISSION,lab,Reg-Sub-Lab,Regulatory Submission Lab,True
+E-CSD-001,O-CLINICAL-STUDY-DESIGN,solution,Clinical Study Design Platform,AI-Assisted Trial Design,True
+E-CSD-002,O-CLINICAL-STUDY-DESIGN,case,-1782,Clinical Study Design Success,True
+E-CSD-003,O-CLINICAL-STUDY-DESIGN,lab,Study-Design-Lab,Clinical Study Design Lab,True
+E-DSP-001,O-DRUG-SAFETY-PLATFORM,solution,Drug Safety Platform,Automated Safety Monitoring,True
+E-DSP-002,O-DRUG-SAFETY-PLATFORM,case,-1804,Drug Safety Success,True
+E-DSP-003,O-DRUG-SAFETY-PLATFORM,lab,Drug-Safety-Lab,Drug Safety Laboratory,True
+E-CI-001,O-CLINICAL-INVENTORY,solution,Clinical Trial Supply Chain,Track and Manage Drug Supply,True
+E-CI-002,O-CLINICAL-INVENTORY,case,-1826,Clinical Inventory Success,True
+E-CI-003,O-CLINICAL-INVENTORY,lab,Clin-Inv-Lab,Clinical Inventory Laboratory,True
+E-CR-001,O-CLINICAL-RECRUIT,solution,Patient Recruitment Platform,AI-Powered Patient Identification,True
+E-CR-002,O-CLINICAL-RECRUIT,case,-1848,Patient Recruitment Success,True
+E-CR-003,O-CLINICAL-RECRUIT,lab,Patient-Rec-Lab,Patient Recruitment Lab,True
+E-RW-001,O-REGULATORY-WATCHDOG,solution,Regulatory Intelligence Platform,Automated Regulatory Monitoring,True
+E-RW-002,O-REGULATORY-WATCHDOG,case,-1870,Regulatory Watchdog Success,True
+E-RW-003,O-REGULATORY-WATCHDOG,lab,Reg-Watch-Lab,Regulatory Watchdog Laboratory,True
+E-CVH-001,O-CLINICAL-VENDOR-HUB,solution,Clinical Trial Vendor Hub,Vendor Management Platform,True
+E-CVH-002,O-CLINICAL-VENDOR-HUB,case,-1892,Vendor Hub Success,True
+E-CVH-003,O-CLINICAL-VENDOR-HUB,lab,Vendor-Hub-Lab,Vendor Hub Laboratory,True
+E-DMA-001,O-DIGITAL-MARKETING-AI,solution,AI Marketing Platform,Predictive Marketing Automation,True
+E-SPA-001,O-SALES-PERFORMANCE-AI,solution,Sales Performance Analytics,AI-driven Sales Forecasting,True
+E-C360-001,O-CUSTOMER-360,solution,Customer 360 Platform,Unified Customer Data Platform,True
+E-MRA-001,O-MARKET-RESEARCH-AI,solution,AI Market Research Platform,Automated Market Intelligence,True
+E-PO-001,O-PRICING-OPTIMIZATION,solution,Pricing Optimization Platform,Dynamic Pricing Strategies,True
+E-PA-001,O-PATENT-ANALYTICS,solution,Patent Intelligence Platform,AI-powered Patent Analytics,True
+E-LI-001,O-LAB-INFORMATICS,solution,Laboratory Information Management System,Integrated Laboratory Workflow,True
+E-RA-001,O-RESEARCH-ANALYTICS,solution,Research Analytics Platform,Advanced Research Analytics,True
+E-GSP-001,O-GENE-SEQUENCING-PLATFORM,solution,Gene Sequencing Analytics Platform,Genomic Data Analysis,True
+E-TA-001,O-TISSUE-ANALYTICS,solution,Tissue Image Analysis Platform,AI-powered Pathology Analysis,True
+E-CRP-001,O-CLINICAL-RADIO-PLATFORM,solution,Radiology AI Platform,AI-powered Medical Imaging,True
+E-CPP-001,O-CLINICAL-PATH-PLATFORM,solution,Clinical Pathology Platform,Laboratory Data Integration,True
+E-PM2-001,O-PRECISION-MEDICINE,solution,Precision Medicine Platform,Genomic-guided Treatment,True
+E-TMR-001,O-TEXT-MINING-RESEARCH,solution,Scientific Text Mining Platform,Automated Literature Analysis,True
+E-WA-001,O-WORKFLOW-AUTOMATION,solution,Workflow Automation Platform,No-code Workflow Automation,True
+E-DAI-001,O-DOCUMENT-AI,solution,Document AI Platform,Document Processing Automation,True
+E-CCM-001,O-CLINICAL-COST-MGMT,solution,Clinical Cost Management Platform,Predictive Financial Modeling,True
+E-CC-001,O-CLINICAL-COMMUNICATIONS,solution,Clinical Communications Hub,Secure Communications Platform,True
+E-CDQ-001,O-CLINICAL-DATA-QCS,solution,Clinical Data Quality Control System,Automated Data Validation,True
+E-CBP-001,O-CLINICAL-BIOMARKER-PLATFORM,solution,Clinical Biomarker Platform,Integrated Biomarker Discovery,True
+E-CVM-001,O-CLINICAL-VISIT-MGT,solution,eClinical Visit Management Platform,Virtual Clinical Trial Visits,True

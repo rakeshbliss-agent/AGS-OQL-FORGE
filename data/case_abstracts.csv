@@ -1,0 +1,49 @@
+case_id,title_safe,abstract_safe,tags_pipe
+-1211,MSL Deployment Success,Client deployed MSL slide generator across medical affairs teams achieving 40% faster deck creation and reduced citation errors,MSL|Commercial|Medical Affairs
+-883,Payer Contract Optimization,Client implemented payer dossier accelerator reducing contract preparation time by 50% and improving accuracy,Commercial|Payer|Market Access
+-1162,Clinical Data Transformation,Client transformed SDTM/ADaM processes achieving 80% automation and significant improvement in data quality,Clinical|Manufacturing|Quality Assurance
+-995,Manufacturing Audit Excellence,Client achieved comprehensive audit readiness using automated kit with centralized evidence collection,Manufacturing|Quality Assurance|Compliance
+-1124,Manufacturing Optimization Program,Client optimized manufacturing processes using golden batch playbook reducing deviations by 60%,Manufacturing|Quality Assurance|Optimization
+-1087,Trial Management Automation Success,Client streamlined clinical trial management reducing enrollment time by 30% and improving compliance,Clinical|Trial Management|Efficiency
+-1023,Mobile Operations Implementation,Client deployed mobile medical station enabling remote operations and improving response time,Manufacturing|Technology|Remote Operations
+-1189,Protocol Optimization Study,Client used protocol simulation to optimize trial design reducing risks by 25% and improving enrollment,Clinical|Protocol|Optimization
+-1034,Serialization Deployment Success,Client implemented serialization hub achieving regulatory compliance and improving supply chain visibility,Manufacturing|Supply Chain|Serialization
+-1056,System Integration Success,Client deployed message factory enabling seamless enterprise integration and real-time data flow,Enterprise|Integration|Data Synchronization
+-1078,Data Mesh Transformation,Client implemented data mesh architecture achieving decentralized data ownership and improved accessibility,Enterprise|Data Architecture|Data Democratization
+-1100,Data Catalog Deployment,Client deployed data catalog achieving automated discovery comprehensive metadata and data lineage visibility,Enterprise|Data Governance|Data Management
+-1122,MLOps Implementation Success,Client implemented MLOps platform achieving automated ML lifecycle production stability and faster deployment,Enterprise|AI ML|Production Pipeline
+-1144,Real-time Analytics Success,Client deployed real-time analytics platform enabling stream processing and faster decision making,Enterprise|Analytics|Real-time Processing
+-1166,Predictive Maintenance Deployment,Client implemented predictive maintenance using IoT sensors reducing equipment downtime by 35%,Manufacturing|IoT|Predictive Analytics
+-1188,Clinical Analytics Success,Client deployed clinical trial analytics platform improving trial optimization patient recruitment and safety monitoring,Clinical|Analytics|Trial Optimization
+-1210,CRM Analytics Success,Client implemented CRM analytics solution improving sales efficiency customer insights and personalized engagement,Commercial|Sales|Customer Analytics
+-1232,Supply Chain Visibility Success,Client implemented supply chain visibility platform improving end-to-end tracking and disruption resilience,Supply Chain|Visibility|Risk Management
+-1254,Fraud Detection Success,Client deployed AI-powered fraud detection reducing false positives and improving accuracy in real-time monitoring,Enterprise|Security|AI Fraud Detection
+-1276,Regulatory Reporting Success,Client automated regulatory reporting processes achieving faster submissions and compliance accuracy,Enterprise|Compliance|Regulatory Affairs
+-1298,Data隐私实施,Client implemented data privacy platform achieving comprehensive privacy compliance consent automation and data protection,Enterprise|Data Privacy|Compliance
+-1320,自服务BI成功,Client deployed self-service BI platform democratizing analytics reducing IT dependency and enabling natural language queries,Enterprise|Business Intelligence|Self-Service
+-1342,临床数据湖成功,Client implemented clinical data lakehouse achieving unified clinical data scalable analytics and performance optimization,Clinical|Data Architecture|湖屋平台
+-1364,市场准入成功,Client deployed market access intelligence dashboard providing real-time insights reimbursement optimization and payer intelligence,Commercial|Market Access|Analytics Dashboard
+-1386,流程挖掘成功,Client implemented process mining suite discovering bottlenecks achieving optimization and identifying automation opportunities,Enterprise|Process Mining|Automation Discovery
+-1408,数字孪生成功,Client deployed digital twin platform achieving asset optimization predictive insights and simulation accuracy for manufacturing,Manufacturing|Digital Twin|Simulation Optimization
+-1430,RPA实施成功,Client deployed robotic process automation achieving workflow automation error reduction and increased productivity across departments,Enterprise|RPA|Workflow Automation
+-1452,临床决策支持成功,Client implemented clinical decision support platform providing evidence-based insights clinical recommendations and improved outcomes,Clinical|Decision Support|Clinical AI
+-1474,研究数据成功,Client deployed research data platform achieving unified research analytics collaborative workflows and enhanced data sharing,Research|Data Platform|Collaboration Analytics
+-1496,制造执行系统成功,Client implemented manufacturing execution system achieving real-time control process optimization and quality improvement,Manufacturing|Control Systems|MES Implementation
+-1518,临床文件成功,Client deployed clinical documentation platform achieving electronic documentation automated workflows and compliance tracking,Clinical|Documentation|Document Management
+-1540,質量管理成功,Client implemented digital quality management system achieving quality improvement process automation and compliance accuracy,Manufacturing|质量管理|QMS Platform
+-1562,供應鏈預測成功,Client deployed supply chain forecasting platform achieving demand forecasting supply optimization and operational efficiency,Supply Chain|預測分析|Demand Planning
+-1584,患者参与成功,Client implemented patient engagement platform improving patient involvement retention optimization and adherence monitoring,Clinical|患者参与|Digital Health
+-1606,主数据成功,Client deployed master data management achieving centralized governance data quality and organizational consistency,Enterprise|数据管理|MDM Platform
+-1628,臨床AI成功,Client deployed clinical AI platform achieving AI-powered insights predictive capabilities and treatment optimization for improved outcomes,Clinical|人工智能|AI Clinical Platform
+-1650,SOC安全运营成功,Client implemented security operations center achieving 24/7 monitoring threat detection incident response and security enhancement,Enterprise|安全运营|SOC Platform
+-1672,DevOps流水线成功,Client deployed DevOps pipeline automation achieving automated CI/CD deployment release efficiency and quality assurance,Enterprise|DevOps|CI/CD
+-1694,云迁移成功,Client completed cloud migration achieving platform modernization scalability optimization and cost reduction,Enterprise|雲端平台|Migration
+-1716,数据血缘成功,Client implemented data lineage mapping achieving automated discovery impact analysis and regulatory compliance visibility,Enterprise|数据治理|Data Lineage
+-1738,临床预算成功,Client deployed clinical budgeting platform achieving predictive modeling cost visibility and financial optimization for trials,Clinical|财务分析|Budget Management
+-1760,监管申报成功,Client automated regulatory submission achieving workflow automation documentation accuracy and faster regulatory filings,Research|监管事务|Submission Automation
+-1782,临床研究设计成功,Client implemented clinical study design platform achieving AI-assisted optimization risk reduction and improved enrollment,Research|临床开发|Study Design Optimization
+-1804,药物安全平台成功,Client deployed drug safety platform achieving adverse event detection signal analysis and automated regulatory reporting,Clinical|药物安全|Pharmacovigilance
+-1826,临床供应成功,Client implemented clinical supply chain achieving inventory tracking demand management and distribution optimization,Clinical|供应管理|Inventory Tracking
+-1848,患者招募成功,Client deployed patient recruitment platform achieving identification optimization enrollment acceleration and diversity improvement,Clinical|患者招募|Recruitment Analytics
+-1870,监管监督成功,Client implemented regulatory intelligence achieving change monitoring compliance tracking and automated impact assessment,Enterprise|监管合规|Intelligence Monitoring
+-1892,供应商中心成功,Client deployed clinical vendor hub achieving performance management integration optimization and vendor analytics,Clinical|供应商管理|Vendor Platform
